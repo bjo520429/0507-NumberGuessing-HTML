@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      .result-area {
+        white-space: pre-wrap;
+      }
+    </style>
+  </head>
+
+  <body>
+    <h1>猜數字遊戲</h1>
+    <hr />
+    <p class="title">請輸入1~100之間的數：</p>
+    <input type="text" id="num-input" />
+    <button class="btn">看結果</button>
+    <div class="result-area"></div>
+
+    <script>
+      const myInput = document.querySelector("#num-input");
+      const myBtn = document.querySelector(".btn");
+      const resultArea = document.querySelector(".result-area");
+      const title = document.querySelector(".title");
+      const answer = Math.floor(Math.random() * 99) + 1;
+      let min = 1;
+      let max = 100;
+      function GetResult(input) {
+        if (input == answer) {
+          return "你贏了!";
+        } else if (input < answer && input > min) {
+          min = input;
+          return `${input} 太小了，請輸入：${min}~${max}之間的數字`;
+        } else if (input > answer && input < max) {
+          max = input;
+          return `${input} 太大了，請輸入：${min}~${max}之間的數字`;
+        }
+      }
+
+      // 註冊事件監聽器
+      // element.addEventListener(事件名稱,callbackFn)
+      myBtn.addEventListener("click", function () {
+        console.log(`input的值：${myInput.value}`);
+        resultArea.textContent += GetResult(myInput.value) + "\n";
+        myInput.value = "";
+      });
+    </script>
+  </body>
+</html>
